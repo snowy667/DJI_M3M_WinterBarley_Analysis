@@ -25,6 +25,7 @@ XMP_TAGS = (
 
 
 def read_boundary(path):
+    """用 GeoPandas 读取边界矢量文件，保留文件提供的几何和坐标系。"""
     return gpd.read_file(path)
 
 

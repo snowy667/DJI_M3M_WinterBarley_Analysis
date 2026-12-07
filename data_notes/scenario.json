@@ -1,0 +1,86 @@
+{
+  "dataset_id": "winter_barley_20240405_ec30",
+  "observation_date": "2024-04-05",
+  "crop": "winter barley",
+  "growth_stage": "EC30",
+  "season": "spring",
+  "scenario_only": true,
+  "soil_group": "light soils from generalized official map",
+  "previous_crop_reference": "silage maize, 2023 declaration overlap 98.68895%, not farm-verified",
+  "observed_farm_inputs": {
+    "target_yield_t_ha": null,
+    "measured_field_nmin_kg_n_ha": null,
+    "other_n_credits_kg_n_ha": null,
+    "already_applied_n_kg_n_ha": null,
+    "fertilizer_product_and_price": null,
+    "operation_costs": null
+  },
+  "scenario_budget": {
+    "reference_yield_t_ha": 7.0,
+    "crop_need_kg_n_ha": 180.0,
+    "yield_adjustment_kg_n_ha": 0.0,
+    "credited_regional_nmin_kg_n_ha": 50.0,
+    "other_credits_kg_n_ha": 0.0,
+    "assumed_already_applied_n_kg_n_ha": 60.0,
+    "resulting_n0_kg_n_ha": 70.0,
+    "note": "180 and 50 are reference inputs. Yield 7 t/ha, other credits 0 and prior N 60 are explicit scenario assumptions, not observed farm records. 130 is only a partial reference remainder. 70 is an illustrative postflight rate, not a validated remaining need."
+  },
+  "default_parameters": {
+    "n0_kg_n_ha": 70.0,
+    "response_k": 0.5,
+    "maximum_adjustment": 0.2,
+    "budget_mode": "equal_total",
+    "product_n_fraction": 0.46,
+    "product_price_eur_kg": 0.5,
+    "uniform_operation_eur_ha": 10.0,
+    "variable_operation_eur_ha": 15.0,
+    "balance_tolerance_kg_n": 1e-08,
+    "balance_max_iterations": 90
+  },
+  "assumption_status": {
+    "response_k_and_cap": "uncalibrated scenario parameters",
+    "compensatory_direction": "low NDRE gets higher allocation; unvalidated fertilizer response assumption",
+    "product": "hypothetical urea-like product with N fraction 0.46; not an actual product selection",
+    "price": "illustrative 0.50 EUR/kg product, not a market quotation",
+    "operations": "illustrative 10 uniform versus 15 variable EUR/ha; not observed machinery costs"
+  },
+  "sensitivity": {
+    "response_k": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "maximum_adjustment": [
+      0.1,
+      0.2
+    ],
+    "already_applied_n_kg_n_ha": [
+      0.0,
+      40.0,
+      60.0,
+      80.0
+    ],
+    "other_credits_kg_n_ha": [
+      0.0,
+      20.0
+    ],
+    "product_price_eur_kg": [
+      0.3,
+      0.5,
+      0.7
+    ]
+  },
+  "spatial_stability": {
+    "upper_rate_quantile": 0.9,
+    "rate_round_decimals": 8,
+    "comparison_mode": "equal_total",
+    "note": "Compare all k/cap combinations on the same 331 clipped grid cells and fixed original-source interpolation. The upper threshold is the inverse area-weighted empirical CDF. Inclusive sets retain all threshold ties."
+  },
+  "sources": {
+    "crop_need_reference": "https://www.gesetze-im-internet.de/d_v_2017/anlage_4.html",
+    "regional_nmin_2024": "https://lelf.brandenburg.de/sixcms/media.php/9/Richtwerte-Nmin-2024.pdf",
+    "previous_crop": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqt/de4_2023.parquet",
+    "soil_service": "https://geoportal.brandenburg.de/detailansichtdienst/render?url=https%3A%2F%2Fgeoportal.brandenburg.de%2Fgs-json%2Fxml%3Ffileid%3D77984c2d-23b6-4e5b-b47a-a2632e4a05be",
+    "dji_workflow": "https://repair.dji.com/help/content?customId=01700009100&lang=en&paperDocType=ARTICLE&re=US&spaceId=17"
+  }
+}

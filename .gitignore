@@ -16,6 +16,15 @@ __pycache__/
 data/
 outputs/
 
+# Compact, curated platform grids (not raw imagery)
+!app/data/
+!app/data/*.geojson
+!app/data/*.audit.json
+!app/data/rasters/
+!app/data/rasters/*.png
+!app/data/rasters/*.npz
+!app/data/rasters/manifest.json
+
 # Large remote-sensing files
 *.tif
 *.TIF
@@ -28,3 +37,5 @@ outputs/
 # GIS temporary files
 *.gpkg-shm
 *.gpkg-wal
+
+.pytest_cache/

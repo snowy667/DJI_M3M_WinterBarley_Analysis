@@ -8,6 +8,7 @@ from src.m3m.radiometric import (
 
 
 def main():
+    """用近红外反射率板估算共用尺度，并处理多光谱航拍影像。"""
     parser = argparse.ArgumentParser(
         description="Apply the provisional NIR-anchored M3M radiometric correction."
     )

@@ -354,6 +354,7 @@ def process_dataset(scale, max_groups=None, output_dir=None):
     return completed, failed
 
 def plot_roi(path,ROI):
+    """把指定白板 ROI 画到单波段影像上，用红框检查人工选区是否覆盖白板且避开边缘。"""
     img,_ = read_raster(path)
     x0,y0,x1,y1 = ROI
     fig,ax = plt.subplots()
@@ -374,6 +375,7 @@ def plot_roi(path,ROI):
     plt.show()
 
 def check_with_nir_anchor(scale):
+    """将 NIR 白板得到的公共尺度应用于 R 和 RedEdge 信号，按各自未饱和 ROI 计算预测均值并与标称反射率比较。"""
     print("NIR检查R,RE的预测值")
     for band in ("R","RE"):
         path = find_band(panel_dir,band)[0]
@@ -400,6 +402,7 @@ def check_with_nir_anchor(scale):
         )
 
 def main():
+    """逐波段检查白板影像和 ROI，计算 NIR 锚定尺度，核对 R/RedEdge 预测值，并输出一组飞行影像预览。"""
     print("反射率板目录：", panel_dir)
     print("各波段 ROI 根据各自影像预览分别估计，仍需人工确认。")
 
