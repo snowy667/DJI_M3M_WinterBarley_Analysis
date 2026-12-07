@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "winter_barley_20240405_ec30",
+      "title": "冬大麦研究田块",
+      "date": "2024-04-05",
+      "season": "春季",
+      "crop": "冬大麦",
+      "growth_stage": "EC30",
+      "grid_file": "app/data/winter_barley_20240405_ec30.geojson",
+      "scenario_file": "data_notes/scenario.json",
+      "raster_manifest": "app/data/rasters/manifest.json",
+      "analysis_crs": "EPSG:32633",
+      "soil_reference": "概略土壤图中99.9157%为砂土组1、0.0843%为弱壤质砂土组2，均为轻质土。",
+      "nmin_reference": "LELF 2024 冬大麦前茬玉米：总量59、可计入50 kg N/ha。50已计入深层折算。",
+      "rotation_reference": "2023年青贮玉米申报记录与田块重叠98.68895%，尚无农场记录验证。",
+      "available_seasons": ["春季"],
+      "reference_yield_t_ha": 7.0
+    }
+  ]
+}

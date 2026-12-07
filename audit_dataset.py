@@ -17,6 +17,7 @@ EXPECTED = ["RGB", "G", "R", "RE", "NIR"]
 
 
 def get_group_id(path):
+    """从影像文件名解析拍摄组编号；无法识别时返回空值供后续审计标记。"""
     match = re.search(r"_(\d{4})(?:_MS_|_D$)", path.stem)
 
     if not match:
@@ -26,6 +27,7 @@ def get_group_id(path):
 
 
 def scan_dataset(directory):
+    """递归扫描数据集文件，识别波段和文件类型，并汇总每个拍摄组的文件清单。"""
     groups = defaultdict(dict)
 
     for path in directory.iterdir():
@@ -52,6 +54,7 @@ def scan_dataset(directory):
 
 
 def audit_groups(groups):
+    """检查各拍摄组的波段组成、数量和命名一致性，生成缺失或异常项记录。"""
     records = []
 
     for group_id in sorted(groups):
@@ -102,6 +105,7 @@ def audit_groups(groups):
 
 
 def main():
+    """解析数据目录参数，执行文件扫描与分组审计，并输出可复核的清单和汇总结果。"""
     start = perf_counter()
 
     groups = scan_dataset(img_dir)

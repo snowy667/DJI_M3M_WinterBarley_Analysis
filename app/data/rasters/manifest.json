@@ -1,0 +1,355 @@
+{
+  "dataset_id": "winter_barley_20240405_ec30",
+  "preview_width": 636,
+  "preview_height": 1208,
+  "preview_crs": "EPSG:3857",
+  "bounds_wgs84": [
+    14.149318145752886,
+    52.64893675431273,
+    14.156074243349744,
+    52.65672140255003
+  ],
+  "preview_pixel_mercator_m": [
+    1.1825241261508659,
+    1.1825241261508659
+  ],
+  "note": "显示预览经降采样并投影；统计沿用原全分辨率成果。单波段及组合按预览有效像元2—98百分位拉伸。",
+  "scalar_file": "app/data/rasters/scalar_previews.npz",
+  "layers": [
+    {
+      "id": "red",
+      "label": "Red 红光",
+      "group": "multispectral",
+      "kind": "grayscale",
+      "png": "app/data/rasters/red.png",
+      "stretch": [
+        0.02738383326679468,
+        0.0673970067501068
+      ],
+      "source": "outputs\\orthomosaic\\winterbarley_reflectance_orthomosaic_4band_repaired.tif",
+      "source_bytes": 1728172828,
+      "source_mtime_utc": "2026-10-02T10:32:56.224734+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "green",
+      "label": "Green 绿光",
+      "group": "multispectral",
+      "kind": "grayscale",
+      "png": "app/data/rasters/green.png",
+      "stretch": [
+        0.0548916557431221,
+        0.07523499414324761
+      ],
+      "source": "outputs\\orthomosaic\\winterbarley_reflectance_orthomosaic_4band_repaired.tif",
+      "source_bytes": 1728172828,
+      "source_mtime_utc": "2026-10-02T10:32:56.224734+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "nir",
+      "label": "NIR 近红外",
+      "group": "multispectral",
+      "kind": "grayscale",
+      "png": "app/data/rasters/nir.png",
+      "stretch": [
+        0.24413809329271316,
+        0.4742757034301758
+      ],
+      "source": "outputs\\orthomosaic\\winterbarley_reflectance_orthomosaic_4band_repaired.tif",
+      "source_bytes": 1728172828,
+      "source_mtime_utc": "2026-10-02T10:32:56.224734+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "rededge",
+      "label": "RedEdge 红边",
+      "group": "multispectral",
+      "kind": "grayscale",
+      "png": "app/data/rasters/rededge.png",
+      "stretch": [
+        0.15448202461004257,
+        0.21447416305541991
+      ],
+      "source": "outputs\\orthomosaic\\winterbarley_reflectance_orthomosaic_4band_repaired.tif",
+      "source_bytes": 1728172828,
+      "source_mtime_utc": "2026-10-02T10:32:56.224734+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "false_color",
+      "label": "假彩色 NIR / Red / Green",
+      "group": "multispectral",
+      "kind": "rgb",
+      "channels": [
+        "nir",
+        "red",
+        "green"
+      ],
+      "png": "app/data/rasters/false_color.png",
+      "source": "outputs\\orthomosaic\\winterbarley_reflectance_orthomosaic_4band_repaired.tif",
+      "source_bytes": 1728172828,
+      "source_mtime_utc": "2026-10-02T10:32:56.224734+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "rededge_color",
+      "label": "红边组合 NIR / RedEdge / Red",
+      "group": "multispectral",
+      "kind": "rgb",
+      "channels": [
+        "nir",
+        "rededge",
+        "red"
+      ],
+      "png": "app/data/rasters/rededge_color.png",
+      "source": "outputs\\orthomosaic\\winterbarley_reflectance_orthomosaic_4band_repaired.tif",
+      "source_bytes": 1728172828,
+      "source_mtime_utc": "2026-10-02T10:32:56.224734+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "rgb_registered",
+      "label": "RGB 配准正射",
+      "group": "multispectral",
+      "kind": "rgb",
+      "png": "app/data/rasters/rgb_registered.png",
+      "registration": "RGB Red到多光谱Red的全局相似变换",
+      "source": "outputs\\rgb_interference\\rasters\\rgb_registered_5cm.tif",
+      "source_bytes": 261422328,
+      "source_mtime_utc": "2026-10-23T02:41:18.676646+00:00",
+      "source_width": 8028,
+      "source_height": 17345,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.05000899301200617,
+        0.050009644873756545
+      ]
+    },
+    {
+      "id": "ndvi",
+      "label": "NDVI",
+      "group": "index",
+      "kind": "scalar",
+      "source": "outputs\\indices\\winterbarley_ndvi.tif",
+      "source_bytes": 168600748,
+      "source_mtime_utc": "2026-10-11T12:35:22.927819+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ],
+      "statistics": {
+        "formula": "(NIR - Red) / (NIR + Red)",
+        "valid_pixels": 43080137,
+        "mean": 0.8005207307252752,
+        "stddev": 0.1039899457074201,
+        "median_histogram_estimate": 0.8351500000000001,
+        "p95_histogram_estimate": 0.8875300000000002,
+        "minimum": -0.095269113779068,
+        "maximum": 0.968162715435028,
+        "boundary_area_ha": 10.769207146118555,
+        "quantile_method": "100000-bin histogram approximation"
+      }
+    },
+    {
+      "id": "ndre",
+      "label": "NDRE",
+      "group": "index",
+      "kind": "scalar",
+      "source": "outputs\\indices\\winterbarley_ndre.tif",
+      "source_bytes": 172560318,
+      "source_mtime_utc": "2026-10-11T12:35:28.662366+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ],
+      "statistics": {
+        "formula": "(NIR - RedEdge) / (NIR + RedEdge)",
+        "valid_pixels": 43080137,
+        "mean": 0.3109415612326099,
+        "stddev": 0.055927807344981,
+        "median_histogram_estimate": 0.3186500000000001,
+        "p95_histogram_estimate": 0.3892900000000001,
+        "minimum": -0.071590855717659,
+        "maximum": 0.6127024292945862,
+        "boundary_area_ha": 10.769207146118555,
+        "quantile_method": "100000-bin histogram approximation"
+      }
+    },
+    {
+      "id": "evi2",
+      "label": "EVI2",
+      "group": "index",
+      "kind": "scalar",
+      "source": "outputs\\indices\\winterbarley_evi2.tif",
+      "source_bytes": 179354058,
+      "source_mtime_utc": "2026-10-11T12:35:34.650441+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ],
+      "statistics": {
+        "formula": "2.5 * (NIR - Red) / (NIR + 2.4 * Red + 1)",
+        "valid_pixels": 43080137,
+        "mean": 0.5660863791461788,
+        "stddev": 0.1284557341392211,
+        "median_histogram_estimate": 0.5926591911764707,
+        "p95_histogram_estimate": 0.7298430147058825,
+        "minimum": -0.059554073959589,
+        "maximum": 0.891224205493927,
+        "boundary_area_ha": 10.769207146118555,
+        "quantile_method": "100000-bin histogram approximation"
+      }
+    },
+    {
+      "id": "growth_score",
+      "label": "EVI2 + NDRE 相对长势分数",
+      "group": "growth",
+      "kind": "scalar",
+      "source": "outputs\\proxy_indicator_experiment_four_way\\proxy_evi2_ndre_50_50.tif",
+      "source_bytes": 138339116,
+      "source_mtime_utc": "2026-10-12T06:01:54.333119+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    },
+    {
+      "id": "growth_class",
+      "label": "EVI2 + NDRE 长势五级分区",
+      "group": "growth",
+      "kind": "categorical",
+      "source": "outputs\\proxy_indicator_experiment_four_way\\proxy_evi2_ndre_50_50_quintile.tif",
+      "source_bytes": 9338020,
+      "source_mtime_utc": "2026-10-12T06:02:41.019591+00:00",
+      "source_width": 8934,
+      "source_height": 17216,
+      "source_crs": "EPSG:32633",
+      "source_pixel_m": [
+        0.04999672720331486,
+        0.049999423639091045
+      ]
+    }
+  ],
+  "growth_statistics": {
+    "candidate": "proxy_evi2_ndre_50_50",
+    "label": "EVI2 + NDRE equal-weight proxy",
+    "candidate_type": "two-index composite proxy",
+    "formula": "50 * rank(EVI2) + 50 * rank(NDRE)",
+    "weights": "EVI2=0.50; NDRE=0.50",
+    "valid_pixels": 43080137,
+    "mean_score_0_100": 49.99999243302769,
+    "stddev_score": 27.451255153832392,
+    "p05_score": 5.5095,
+    "q20_score": 21.8575,
+    "q40_score": 41.6195,
+    "median_score": 50.8365,
+    "q60_score": 59.7695,
+    "q80_score": 77.6305,
+    "p95_score": 92.5985,
+    "p95_minus_p05": 87.089,
+    "minimum_score": 3.3658203083244606e-05,
+    "maximum_score": 99.99811514062732
+  },
+  "growth_class_areas": [
+    {
+      "candidate": "proxy_evi2_ndre_50_50",
+      "label": "EVI2 + NDRE equal-weight proxy",
+      "class_code": 1,
+      "relative_zone": "Lowest",
+      "pixel_count": 8616117,
+      "area_ha": 2.1538634276643576,
+      "area_percent": 20.0002079844825
+    },
+    {
+      "candidate": "proxy_evi2_ndre_50_50",
+      "label": "EVI2 + NDRE equal-weight proxy",
+      "class_code": 2,
+      "relative_zone": "Low",
+      "pixel_count": 8616104,
+      "area_ha": 2.1538601779145505,
+      "area_percent": 20.00017780816249
+    },
+    {
+      "candidate": "proxy_evi2_ndre_50_50",
+      "label": "EVI2 + NDRE equal-weight proxy",
+      "class_code": 3,
+      "relative_zone": "Middle",
+      "pixel_count": 8616005,
+      "area_ha": 2.1538354298198645,
+      "area_percent": 19.99994800387937
+    },
+    {
+      "candidate": "proxy_evi2_ndre_50_50",
+      "label": "EVI2 + NDRE equal-weight proxy",
+      "class_code": 4,
+      "relative_zone": "High",
+      "pixel_count": 8615671,
+      "area_ha": 2.153751936247895,
+      "area_percent": 19.99917270458077
+    },
+    {
+      "candidate": "proxy_evi2_ndre_50_50",
+      "label": "EVI2 + NDRE equal-weight proxy",
+      "class_code": 5,
+      "relative_zone": "Highest",
+      "pixel_count": 8616240,
+      "area_ha": 2.153894175297149,
+      "area_percent": 20.000493498894865
+    }
+  ],
+  "growth_grid_thresholds": [
+    21.8575,
+    41.6195,
+    59.7695,
+    77.6305
+  ]
+}

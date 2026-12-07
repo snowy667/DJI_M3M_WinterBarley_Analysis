@@ -1,0 +1,12 @@
+{
+  "rows": 331,
+  "sources": 243,
+  "physical_field_area_ha": 10.769207146113462,
+  "inputs": {
+    "outputs\\risk_zoning\\tables\\risk_grid_statistics.csv": "be9f574c2e9432a35e5071e0a671d77dbf1862cfb2e739a5718a50e30efc39f2",
+    "outputs\\risk_zoning\\vectors\\risk_zones_20m.geojson": "d9e2748de8497e4549ea240a3d3c8c4e3a4ee967448fa5c689b3620ef7600fb0",
+    "outputs\\proxy_region_analysis\\proxy_region_statistics.csv": "8123b91e2068df5196609592fcc8eac093526bcd5e3b68b4e4ccfea05bc38175",
+    "outputs\\risk_zoning\\tables\\priority_review.csv": "0ca0dbcbf484d81ad7e9ade8666718fb31f2c3034ee741f64888e9383b262260"
+  },
+  "output_sha256": "e790401bd09ed9fd63a6fd0b8b66053c0716e6dc5187c05076e2e2a88db1a8aa"
+}
